@@ -1,0 +1,34 @@
+estimate_costs:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: romande_energie_costs
+    start:
+      required: true
+      example: "2026-10-01 00:00:00"
+      selector:
+        datetime:
+    end:
+      required: true
+      example: "2027-01-01 00:00:00"
+      selector:
+        datetime:
+    method:
+      required: false
+      selector:
+        select:
+          translation_key: forecast_method
+          options:
+            - last_year
+            - recent
+    reference_days:
+      required: false
+      example: 28
+      selector:
+        number:
+          min: 1
+          max: 365
+          unit_of_measurement: days
+          mode: box

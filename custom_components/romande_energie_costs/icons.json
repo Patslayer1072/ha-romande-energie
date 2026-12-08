@@ -1,0 +1,83 @@
+{
+  "entity": {
+    "sensor": {
+      "current_import_price": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "current_export_price": {
+        "default": "mdi:solar-power-variant"
+      },
+      "export_avg_market_price_quarter": {
+        "default": "mdi:chart-line"
+      },
+      "min_remuneration_topup_quarter": {
+        "default": "mdi:cash-plus"
+      },
+      "tariff_period": {
+        "default": "mdi:clock-outline",
+        "state": {
+          "hp": "mdi:weather-sunset-down",
+          "hc": "mdi:weather-night"
+        }
+      },
+      "import_cost_total": {
+        "default": "mdi:cash-minus"
+      },
+      "import_cost_day": {
+        "default": "mdi:cash-minus"
+      },
+      "import_cost_month": {
+        "default": "mdi:cash-minus"
+      },
+      "import_cost_year": {
+        "default": "mdi:cash-minus"
+      },
+      "export_revenue_total": {
+        "default": "mdi:cash-plus"
+      },
+      "export_revenue_day": {
+        "default": "mdi:cash-plus"
+      },
+      "export_revenue_month": {
+        "default": "mdi:cash-plus"
+      },
+      "export_revenue_quarter": {
+        "default": "mdi:cash-plus"
+      },
+      "export_revenue_year": {
+        "default": "mdi:cash-plus"
+      },
+      "fixed_costs_month": {
+        "default": "mdi:file-document-outline"
+      },
+      "bill_estimate_month": {
+        "default": "mdi:receipt-text-outline"
+      },
+      "import_energy_hp": {
+        "default": "mdi:weather-sunset-down"
+      },
+      "import_energy_hc": {
+        "default": "mdi:weather-night"
+      },
+      "bill_forecast": {
+        "default": "mdi:crystal-ball"
+      },
+      "import_cost_hp_total": {
+        "default": "mdi:weather-sunset-down"
+      },
+      "import_cost_hc_total": {
+        "default": "mdi:weather-night"
+      }
+    },
+    "button": {
+      "reset_counters": {
+        "default": "mdi:restore"
+      }
+    }
+  },
+  "services": {
+    "estimate_costs": {
+      "service": "mdi:calculator-variant"
+    }
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Romande Energie – Cost tracking",
+        "description": "Choose your tariff and meters. Then enter every tariff item via Configure.",
+        "data": {
+          "tariff_type": "Tariff type",
+          "import_entity": "Grid import (or peak / tariff 1 register)",
+          "import_hc_entity": "Off-peak / tariff 2 register (optional)",
+          "export_entity": "Grid export (or tariff 1 register) (optional)",
+          "export_entity_2": "Second export register / tariff 2 (optional)"
+        },
+        "data_description": {
+          "import_entity": "Cumulative sensor. With a P1 reader, pick the tariff 1 (peak) register.",
+          "import_hc_entity": "If the meter splits tariffs: tariff 2 (off-peak) register. HP/HC then come from the meter.",
+          "export_entity": "Cumulative export sensor, or export tariff 1 register.",
+          "export_entity_2": "Export tariff 2 register, added to the first."
+        }
+      },
+      "reconfigure": {
+        "title": "Change meters",
+        "description": "Choose your tariff and meters. Then enter every tariff item via Configure.",
+        "data": {
+          "tariff_type": "Tariff type",
+          "import_entity": "Grid import (or peak / tariff 1 register)",
+          "import_hc_entity": "Off-peak / tariff 2 register (optional)",
+          "export_entity": "Grid export (or tariff 1 register) (optional)",
+          "export_entity_2": "Second export register / tariff 2 (optional)"
+        },
+        "data_description": {
+          "import_entity": "Cumulative sensor. With a P1 reader, pick the tariff 1 (peak) register.",
+          "import_hc_entity": "If the meter splits tariffs: tariff 2 (off-peak) register. HP/HC then come from the meter.",
+          "export_entity": "Cumulative export sensor, or export tariff 1 register.",
+          "export_entity_2": "Export tariff 2 register, added to the first."
+        }
+      }
+    },
+    "error": {
+      "same_entity": "Each meter can only be selected once.",
+      "hc_needs_double": "The off-peak register requires the double tariff.",
+      "export_2_needs_export": "Pick the first export register first."
+    },
+    "abort": {
+      "already_configured": "This meter is already configured.",
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tariff items",
+        "description": "Amounts excluding VAT, as shown on your invoice or tariff sheet.",
+        "sections": {
+          "energy": {
+            "name": "Energy (electricity supplied)",
+            "data": {
+              "energy_hp": "Energy – peak / single rate",
+              "energy_hc": "Energy – off-peak"
+            },
+            "data_description": {
+              "energy_hp": "Offer price in ct/kWh excl. VAT.",
+              "energy_hc": "ct/kWh excl. VAT."
+            }
+          },
+          "grid": {
+            "name": "Grid usage",
+            "data": {
+              "grid_hp": "Grid – peak / single rate",
+              "grid_hc": "Grid – off-peak"
+            },
+            "data_description": {
+              "grid_hp": "Regional and national grid, ct/kWh excl. VAT.",
+              "grid_hc": "ct/kWh excl. VAT."
+            }
+          },
+          "taxes": {
+            "name": "Public taxes and fees (ct/kWh)",
+            "data": {
+              "tax_federal_supplement": "Federal grid surcharge",
+              "tax_winter_reserve": "Winter electricity reserve",
+              "tax_federal_other": "Other federal taxes",
+              "tax_cantonal": "Cantonal tax",
+              "fee_cantonal": "Cantonal fee",
+              "fee_communal": "Municipal fee",
+              "tax_communal_specific": "Specific municipal tax",
+              "tax_other": "Other per-kWh item"
+            },
+            "data_description": {
+              "tax_federal_other": "E.g. Swissgrid national-interest tax."
+            }
+          },
+          "fixed": {
+            "name": "Monthly fixed costs (excl. VAT)",
+            "data": {
+              "subscription_month": "Subscription",
+              "metering_month": "Metering point fee",
+              "fixed_taxes_month": "Fixed monthly taxes"
+            },
+            "data_description": {
+              "fixed_taxes_month": "Public taxes billed per month instead of per kWh."
+            }
+          },
+          "vat": {
+            "name": "VAT",
+            "data": {
+              "vat_rate": "VAT rate",
+              "vat_exempt_items": "Items exempt from VAT"
+            },
+            "data_description": {
+              "vat_exempt_items": "On Romande Energie (Vaud) invoices the cantonal tax is VAT-exempt."
+            }
+          },
+          "feed_in": {
+            "name": "Feed-in",
+            "data": {
+              "export_price": "Base feed-in price",
+              "go_bonus_winter": "Guarantees of origin – winter quarters",
+              "go_bonus_summer": "Guarantees of origin – summer quarters",
+              "export_vat": "Add VAT to feed-in",
+              "export_price_entity": "Dynamic market price (entity, from 2027)",
+              "eur_chf_rate": "EUR → CHF exchange rate",
+              "min_remuneration": "Legal minimum remuneration (quarter)"
+            },
+            "data_description": {
+              "export_price": "Quarterly Romande Energie price, ct/kWh.",
+              "export_vat": "Only if you are VAT-registered.",
+              "export_price_entity": "If set, replaces the base price: each kWh is valued at the current quarter-hour price. GO bonus is added.",
+              "eur_chf_rate": "Only used when the price entity is in EUR.",
+              "min_remuneration": "If the quarterly average is lower, the difference is estimated. 0 = disabled."
+            }
+          },
+          "schedule": {
+            "name": "Peak hours schedule",
+            "data": {
+              "hp_days": "Days with peak hours",
+              "hp_start": "Peak start",
+              "hp_end": "Peak end",
+              "workday_entity": "Workday sensor (optional)"
+            },
+            "data_description": {
+              "workday_entity": "If off (holiday), the whole day is off-peak."
+            }
+          },
+          "forecast": {
+            "name": "Forecast",
+            "data": {
+              "forecast_period": "Period of the forecast sensor",
+              "forecast_method": "Projection method",
+              "forecast_days": "Reference days",
+              "history_import_entity": "Backup import meter for history (optional)",
+              "history_export_entity": "Backup export meter for history (optional)"
+            },
+            "data_description": {
+              "forecast_period": "Current month, quarter or year.",
+              "forecast_method": "Same period last year follows seasons; recent days follows current habits.",
+              "forecast_days": "Used by the recent-days method.",
+              "history_import_entity": "Fills hours the main meter has no data for. HP/HC from the schedule.",
+              "history_export_entity": "Same for feed-in."
+            }
+          },
+          "advanced": {
+            "name": "Dynamic tariff (advanced)",
+            "data": {
+              "import_price_entity": "Entity providing the all-in import price"
+            },
+            "data_description": {
+              "import_price_entity": "Replaces the whole calculation above."
+            }
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "tariff_type": {
+      "options": {
+        "simple": "Single rate",
+        "double": "Double (peak / off-peak)"
+      }
+    },
+    "hp_days": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "forecast_period": {
+      "options": {
+        "month": "Current month",
+        "quarter": "Current quarter",
+        "year": "Current year"
+      }
+    },
+    "forecast_method": {
+      "options": {
+        "last_year": "Same period last year",
+        "recent": "Average of recent days"
+      }
+    },
+    "vat_exempt_items": {
+      "options": {
+        "tax_federal_supplement": "Federal grid surcharge",
+        "tax_winter_reserve": "Winter electricity reserve",
+        "tax_federal_other": "Other federal taxes",
+        "tax_cantonal": "Cantonal tax",
+        "fee_cantonal": "Cantonal fee",
+        "fee_communal": "Municipal fee",
+        "tax_communal_specific": "Specific municipal tax",
+        "tax_other": "Other per-kWh item",
+        "fixed_taxes_month": "Fixed monthly taxes"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_import_price": {
+        "name": "Current import price",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "tariff": "Tariff",
+              "external_entity": "External entity"
+            }
+          },
+          "period": {
+            "name": "Period",
+            "state": {
+              "hp": "Peak",
+              "hc": "Off-peak"
+            }
+          },
+          "energy_ct_kwh": {
+            "name": "Energy (ct/kWh)"
+          },
+          "grid_ct_kwh": {
+            "name": "Grid (ct/kWh)"
+          },
+          "taxes_ct_kwh": {
+            "name": "Taxes (ct/kWh)"
+          },
+          "total_excl_vat_ct_kwh": {
+            "name": "Total excl. VAT (ct/kWh)"
+          },
+          "vat_ct_kwh": {
+            "name": "VAT (ct/kWh)"
+          },
+          "total_ct_kwh": {
+            "name": "Total incl. VAT (ct/kWh)"
+          }
+        }
+      },
+      "current_export_price": {
+        "name": "Current feed-in price",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "dynamic": "Dynamic (entity)",
+              "fixed": "Fixed (quarter)"
+            }
+          },
+          "market_price_ct_kwh": {
+            "name": "Market price (ct/kWh)"
+          },
+          "go_bonus_ct_kwh": {
+            "name": "GO bonus (ct/kWh)"
+          }
+        }
+      },
+      "tariff_period": {
+        "name": "Tariff period",
+        "state": {
+          "hp": "Peak",
+          "hc": "Off-peak"
+        }
+      },
+      "import_cost_total": {
+        "name": "Import cost total"
+      },
+      "import_cost_hp_total": {
+        "name": "Peak import cost (total)"
+      },
+      "import_cost_hc_total": {
+        "name": "Off-peak import cost (total)"
+      },
+      "export_revenue_total": {
+        "name": "Feed-in revenue total"
+      },
+      "import_cost_day": {
+        "name": "Import cost today"
+      },
+      "import_cost_month": {
+        "name": "Import cost this month"
+      },
+      "import_cost_year": {
+        "name": "Import cost this year"
+      },
+      "export_revenue_day": {
+        "name": "Feed-in revenue today"
+      },
+      "export_revenue_month": {
+        "name": "Feed-in revenue this month"
+      },
+      "export_revenue_quarter": {
+        "name": "Feed-in revenue this quarter"
+      },
+      "export_avg_market_price_quarter": {
+        "name": "Average feed-in market price (quarter)"
+      },
+      "min_remuneration_topup_quarter": {
+        "name": "Estimated minimum remuneration top-up (quarter)"
+      },
+      "export_revenue_year": {
+        "name": "Feed-in revenue this year"
+      },
+      "fixed_costs_month": {
+        "name": "Monthly fixed costs"
+      },
+      "bill_estimate_month": {
+        "name": "Estimated bill this month"
+      },
+      "import_energy_hp": {
+        "name": "Import energy peak"
+      },
+      "import_energy_hc": {
+        "name": "Import energy off-peak"
+      },
+      "bill_forecast": {
+        "name": "Bill forecast",
+        "state_attributes": {
+          "period": {
+            "name": "Period",
+            "state": {
+              "month": "Month",
+              "quarter": "Quarter",
+              "year": "Year"
+            }
+          },
+          "method": {
+            "name": "Method",
+            "state": {
+              "last_year": "Last year",
+              "recent": "Recent days"
+            }
+          },
+          "fallback": {
+            "name": "Fallback without history"
+          },
+          "start": {
+            "name": "Start"
+          },
+          "end": {
+            "name": "End"
+          },
+          "measured_until": {
+            "name": "Measured until"
+          },
+          "import_kwh_hp": {
+            "name": "Import peak (kWh)"
+          },
+          "import_kwh_hc": {
+            "name": "Import off-peak (kWh)"
+          },
+          "import_cost": {
+            "name": "Import cost"
+          },
+          "import_cost_hp": {
+            "name": "Import cost peak"
+          },
+          "import_cost_hc": {
+            "name": "Import cost off-peak"
+          },
+          "export_kwh": {
+            "name": "Export (kWh)"
+          },
+          "export_revenue": {
+            "name": "Export revenue"
+          },
+          "fixed_costs": {
+            "name": "Fixed costs"
+          },
+          "measured_import_cost": {
+            "name": "Import cost measured so far"
+          },
+          "measured_export_revenue": {
+            "name": "Export revenue measured so far"
+          }
+        }
+      }
+    },
+    "button": {
+      "reset_counters": {
+        "name": "Reset counters"
+      }
+    }
+  },
+  "services": {
+    "estimate_costs": {
+      "name": "Estimate costs",
+      "description": "Computes import cost, feed-in revenue and net bill between two dates with the current tariff. Past part from history, future part projected.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Integration",
+          "description": "Romande Energie entry to use."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Start of the period."
+        },
+        "end": {
+          "name": "End",
+          "description": "End of the period (may be in the future)."
+        },
+        "method": {
+          "name": "Projection method",
+          "description": "For the future part. Default: from options."
+        },
+        "reference_days": {
+          "name": "Reference days",
+          "description": "For the recent-days method."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_entry": {
+      "message": "Romande Energie entry not found."
+    },
+    "entry_not_loaded": {
+      "message": "The Romande Energie entry is not loaded."
+    },
+    "end_before_start": {
+      "message": "End must be after start."
+    }
+  }
+}

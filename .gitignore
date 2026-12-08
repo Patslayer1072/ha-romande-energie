@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+tests/shots/
+*.zip
+!custom_components/*/kodi_repo/*.zip

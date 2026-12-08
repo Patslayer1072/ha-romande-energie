@@ -1,0 +1,443 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Romande Energie – Suivi des coûts",
+        "description": "Choisissez votre tarif et vos compteurs. Vous saisirez ensuite toutes les positions tarifaires via « Configurer ».",
+        "data": {
+          "tariff_type": "Type de tarif",
+          "import_entity": "Énergie achetée (ou registre heures pleines / tarif 1)",
+          "import_hc_entity": "Registre heures creuses / tarif 2 (optionnel)",
+          "export_entity": "Énergie injectée (ou registre tarif 1) (optionnel)",
+          "export_entity_2": "Second registre d'injection / tarif 2 (optionnel)"
+        },
+        "data_description": {
+          "import_entity": "Capteur cumulatif (kWh ou Wh). Avec un lecteur du compteur Romande Energie (HomeWizard P1…), choisissez le registre tarif 1 (heures pleines).",
+          "import_hc_entity": "Si votre compteur sépare les tarifs : le registre tarif 2 (heures creuses). Les heures pleines/creuses sont alors celles du compteur, pas de l'horaire.",
+          "export_entity": "Capteur cumulatif de l'énergie refoulée sur le réseau (photovoltaïque), ou le registre d'injection tarif 1.",
+          "export_entity_2": "Registre d'injection tarif 2, additionné au premier."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier les compteurs",
+        "description": "Choisissez votre tarif et vos compteurs. Vous saisirez ensuite toutes les positions tarifaires via « Configurer ».",
+        "data": {
+          "tariff_type": "Type de tarif",
+          "import_entity": "Énergie achetée (ou registre heures pleines / tarif 1)",
+          "import_hc_entity": "Registre heures creuses / tarif 2 (optionnel)",
+          "export_entity": "Énergie injectée (ou registre tarif 1) (optionnel)",
+          "export_entity_2": "Second registre d'injection / tarif 2 (optionnel)"
+        },
+        "data_description": {
+          "import_entity": "Capteur cumulatif (kWh ou Wh). Avec un lecteur du compteur Romande Energie (HomeWizard P1…), choisissez le registre tarif 1 (heures pleines).",
+          "import_hc_entity": "Si votre compteur sépare les tarifs : le registre tarif 2 (heures creuses). Les heures pleines/creuses sont alors celles du compteur, pas de l'horaire.",
+          "export_entity": "Capteur cumulatif de l'énergie refoulée sur le réseau (photovoltaïque), ou le registre d'injection tarif 1.",
+          "export_entity_2": "Registre d'injection tarif 2, additionné au premier."
+        }
+      }
+    },
+    "error": {
+      "same_entity": "Chaque compteur ne peut être choisi qu'une fois.",
+      "hc_needs_double": "Le registre heures creuses nécessite le tarif double.",
+      "export_2_needs_export": "Choisissez d'abord le premier registre d'injection."
+    },
+    "abort": {
+      "already_configured": "Ce compteur est déjà configuré.",
+      "reconfigure_successful": "Configuration mise à jour."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Positions tarifaires",
+        "description": "Montants hors TVA, tels qu'indiqués sur votre facture ou la fiche tarifaire de votre commune.",
+        "sections": {
+          "energy": {
+            "name": "Énergie (électricité consommée)",
+            "data": {
+              "energy_hp": "Énergie – heures pleines / tarif simple",
+              "energy_hc": "Énergie – heures creuses"
+            },
+            "data_description": {
+              "energy_hp": "Prix de l'offre (Energie Suisse, Energie Romande…) en ct/kWh HT.",
+              "energy_hc": "ct/kWh HT."
+            }
+          },
+          "grid": {
+            "name": "Utilisation du réseau",
+            "data": {
+              "grid_hp": "Réseau – heures pleines / tarif simple",
+              "grid_hc": "Réseau – heures creuses"
+            },
+            "data_description": {
+              "grid_hp": "Réseau régional et national, ct/kWh HT.",
+              "grid_hc": "ct/kWh HT."
+            }
+          },
+          "taxes": {
+            "name": "Taxes publiques et émoluments (ct/kWh)",
+            "data": {
+              "tax_federal_supplement": "Supplément réseau fédéral (LEne)",
+              "tax_winter_reserve": "Réserve d'électricité hivernale",
+              "tax_federal_other": "Autres taxes fédérales",
+              "tax_cantonal": "Taxe cantonale",
+              "fee_cantonal": "Émolument cantonal",
+              "fee_communal": "Émolument communal",
+              "tax_communal_specific": "Taxe communale spécifique",
+              "tax_other": "Autre position par kWh"
+            },
+            "data_description": {
+              "tax_federal_other": "Par ex. taxe d'intérêt national Swissgrid."
+            }
+          },
+          "fixed": {
+            "name": "Frais fixes mensuels (HT)",
+            "data": {
+              "subscription_month": "Abonnement",
+              "metering_month": "Tarif de la place de mesure",
+              "fixed_taxes_month": "Taxes fixes mensuelles"
+            },
+            "data_description": {
+              "fixed_taxes_month": "Taxes publiques facturées par mois plutôt que par kWh."
+            }
+          },
+          "vat": {
+            "name": "TVA",
+            "data": {
+              "vat_rate": "Taux de TVA",
+              "vat_exempt_items": "Positions non soumises à la TVA"
+            },
+            "data_description": {
+              "vat_exempt_items": "Sur la facture Romande Energie (Vaud), la taxe cantonale n'est pas soumise à la TVA."
+            }
+          },
+          "feed_in": {
+            "name": "Reprise (injection)",
+            "data": {
+              "export_price": "Prix de reprise de base",
+              "go_bonus_winter": "Garanties d'origine – trimestres d'hiver (T1, T4)",
+              "go_bonus_summer": "Garanties d'origine – trimestres d'été (T2, T3)",
+              "export_vat": "Ajouter la TVA à la reprise",
+              "export_price_entity": "Prix de marché dynamique (entité, dès 2027)",
+              "eur_chf_rate": "Taux de change EUR → CHF",
+              "min_remuneration": "Rétribution minimale légale (trimestre)"
+            },
+            "data_description": {
+              "export_price": "Prix trimestriel de Romande Energie, ct/kWh.",
+              "export_vat": "Uniquement si vous êtes assujetti à la TVA.",
+              "export_price_entity": "Si renseigné, remplace le prix de base : chaque kWh injecté est valorisé au prix du quart d'heure. Unités acceptées : ct/kWh, CHF/kWh, CHF/MWh, EUR/kWh, EUR/MWh. Les garanties d'origine sont ajoutées.",
+              "eur_chf_rate": "Utilisé seulement si l'entité de prix est en EUR. Valeur indicative, à ajuster.",
+              "min_remuneration": "Si le prix moyen du trimestre est inférieur, la différence est estimée dans « Complément rétribution minimale ». 0 = désactivé."
+            }
+          },
+          "schedule": {
+            "name": "Horaire heures pleines",
+            "data": {
+              "hp_days": "Jours avec heures pleines",
+              "hp_start": "Début des heures pleines",
+              "hp_end": "Fin des heures pleines",
+              "workday_entity": "Capteur jour ouvré (optionnel)"
+            },
+            "data_description": {
+              "workday_entity": "Si ce capteur est « off » (jour férié), toute la journée est en heures creuses."
+            }
+          },
+          "forecast": {
+            "name": "Prévision",
+            "data": {
+              "forecast_period": "Période du capteur « Facture prévisionnelle »",
+              "forecast_method": "Méthode de projection",
+              "forecast_days": "Nombre de jours de référence",
+              "history_import_entity": "Compteur d'achat de secours pour l'historique (optionnel)",
+              "history_export_entity": "Compteur d'injection de secours pour l'historique (optionnel)"
+            },
+            "data_description": {
+              "forecast_period": "Mois, trimestre (comme vos factures) ou année en cours.",
+              "forecast_method": "« Même période l'an dernier » tient compte des saisons (solaire, chauffage). « Derniers jours » reflète vos habitudes récentes.",
+              "forecast_days": "Utilisé par la méthode « Derniers jours ».",
+              "history_import_entity": "Complète les heures où le compteur principal n'a pas de données (par ex. avant l'installation du lecteur P1). Heures pleines/creuses déduites de l'horaire.",
+              "history_export_entity": "Même principe pour l'injection."
+            }
+          },
+          "advanced": {
+            "name": "Tarif dynamique (avancé)",
+            "data": {
+              "import_price_entity": "Entité fournissant le prix d'achat TTC"
+            },
+            "data_description": {
+              "import_price_entity": "Remplace tout le calcul ci-dessus (tarif dynamique). Unité ct/kWh, CHF/kWh ou CHF/MWh."
+            }
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "tariff_type": {
+      "options": {
+        "simple": "Simple",
+        "double": "Double (heures pleines / heures creuses)"
+      }
+    },
+    "hp_days": {
+      "options": {
+        "mon": "Lundi",
+        "tue": "Mardi",
+        "wed": "Mercredi",
+        "thu": "Jeudi",
+        "fri": "Vendredi",
+        "sat": "Samedi",
+        "sun": "Dimanche"
+      }
+    },
+    "forecast_period": {
+      "options": {
+        "month": "Mois en cours",
+        "quarter": "Trimestre en cours",
+        "year": "Année en cours"
+      }
+    },
+    "forecast_method": {
+      "options": {
+        "last_year": "Même période l'an dernier",
+        "recent": "Moyenne des derniers jours"
+      }
+    },
+    "vat_exempt_items": {
+      "options": {
+        "tax_federal_supplement": "Supplément réseau fédéral (LEne)",
+        "tax_winter_reserve": "Réserve d'électricité hivernale",
+        "tax_federal_other": "Autres taxes fédérales",
+        "tax_cantonal": "Taxe cantonale",
+        "fee_cantonal": "Émolument cantonal",
+        "fee_communal": "Émolument communal",
+        "tax_communal_specific": "Taxe communale spécifique",
+        "tax_other": "Autre position par kWh",
+        "fixed_taxes_month": "Taxes fixes mensuelles"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_import_price": {
+        "name": "Prix d'achat actuel",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "tariff": "Tarif",
+              "external_entity": "Entité externe"
+            }
+          },
+          "period": {
+            "name": "Période",
+            "state": {
+              "hp": "Heures pleines",
+              "hc": "Heures creuses"
+            }
+          },
+          "energy_ct_kwh": {
+            "name": "Énergie (ct/kWh)"
+          },
+          "grid_ct_kwh": {
+            "name": "Réseau (ct/kWh)"
+          },
+          "taxes_ct_kwh": {
+            "name": "Taxes (ct/kWh)"
+          },
+          "total_excl_vat_ct_kwh": {
+            "name": "Total HT (ct/kWh)"
+          },
+          "vat_ct_kwh": {
+            "name": "TVA (ct/kWh)"
+          },
+          "total_ct_kwh": {
+            "name": "Total TTC (ct/kWh)"
+          }
+        }
+      },
+      "current_export_price": {
+        "name": "Prix de reprise actuel",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "dynamic": "Dynamique (entité)",
+              "fixed": "Fixe (trimestre)"
+            }
+          },
+          "market_price_ct_kwh": {
+            "name": "Prix du marché (ct/kWh)"
+          },
+          "go_bonus_ct_kwh": {
+            "name": "Bonus GO (ct/kWh)"
+          }
+        }
+      },
+      "tariff_period": {
+        "name": "Période tarifaire",
+        "state": {
+          "hp": "Heures pleines",
+          "hc": "Heures creuses"
+        }
+      },
+      "import_cost_total": {
+        "name": "Coût achat total"
+      },
+      "import_cost_hp_total": {
+        "name": "Coût achat heures pleines (total)"
+      },
+      "import_cost_hc_total": {
+        "name": "Coût achat heures creuses (total)"
+      },
+      "export_revenue_total": {
+        "name": "Revenu reprise total"
+      },
+      "import_cost_day": {
+        "name": "Coût achat aujourd'hui"
+      },
+      "import_cost_month": {
+        "name": "Coût achat ce mois"
+      },
+      "import_cost_year": {
+        "name": "Coût achat cette année"
+      },
+      "export_revenue_day": {
+        "name": "Revenu reprise aujourd'hui"
+      },
+      "export_revenue_month": {
+        "name": "Revenu reprise ce mois"
+      },
+      "export_revenue_quarter": {
+        "name": "Revenu reprise ce trimestre"
+      },
+      "export_avg_market_price_quarter": {
+        "name": "Prix de marché moyen de reprise (trimestre)"
+      },
+      "min_remuneration_topup_quarter": {
+        "name": "Complément rétribution minimale estimé (trimestre)"
+      },
+      "export_revenue_year": {
+        "name": "Revenu reprise cette année"
+      },
+      "fixed_costs_month": {
+        "name": "Frais fixes mensuels"
+      },
+      "bill_estimate_month": {
+        "name": "Facture estimée du mois"
+      },
+      "import_energy_hp": {
+        "name": "Énergie achetée heures pleines"
+      },
+      "import_energy_hc": {
+        "name": "Énergie achetée heures creuses"
+      },
+      "bill_forecast": {
+        "name": "Facture prévisionnelle",
+        "state_attributes": {
+          "period": {
+            "name": "Période",
+            "state": {
+              "month": "Mois",
+              "quarter": "Trimestre",
+              "year": "Année"
+            }
+          },
+          "method": {
+            "name": "Méthode",
+            "state": {
+              "last_year": "Année précédente",
+              "recent": "Jours récents"
+            }
+          },
+          "fallback": {
+            "name": "Repli sans historique"
+          },
+          "start": {
+            "name": "Début"
+          },
+          "end": {
+            "name": "Fin"
+          },
+          "measured_until": {
+            "name": "Mesuré jusqu'à"
+          },
+          "import_kwh_hp": {
+            "name": "Achat HP (kWh)"
+          },
+          "import_kwh_hc": {
+            "name": "Achat HC (kWh)"
+          },
+          "import_cost": {
+            "name": "Coût d'achat"
+          },
+          "import_cost_hp": {
+            "name": "Coût d'achat HP"
+          },
+          "import_cost_hc": {
+            "name": "Coût d'achat HC"
+          },
+          "export_kwh": {
+            "name": "Injection (kWh)"
+          },
+          "export_revenue": {
+            "name": "Revenu de reprise"
+          },
+          "fixed_costs": {
+            "name": "Frais fixes"
+          },
+          "measured_import_cost": {
+            "name": "Coût d'achat déjà mesuré"
+          },
+          "measured_export_revenue": {
+            "name": "Reprise déjà mesurée"
+          }
+        }
+      }
+    },
+    "button": {
+      "reset_counters": {
+        "name": "Remettre les compteurs à zéro"
+      }
+    }
+  },
+  "services": {
+    "estimate_costs": {
+      "name": "Estimer les coûts",
+      "description": "Calcule le coût d'achat, la reprise et la facture nette entre deux dates, avec le tarif actuel. La partie passée vient de l'historique, la partie future est projetée.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Intégration",
+          "description": "Entrée Romande Energie à utiliser."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Début de la période."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Fin de la période (peut être dans le futur)."
+        },
+        "method": {
+          "name": "Méthode de projection",
+          "description": "Pour la partie future. Par défaut : celle des options."
+        },
+        "reference_days": {
+          "name": "Jours de référence",
+          "description": "Pour la méthode « derniers jours »."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_entry": {
+      "message": "Entrée Romande Energie introuvable."
+    },
+    "entry_not_loaded": {
+      "message": "L'intégration Romande Energie n'est pas chargée."
+    },
+    "end_before_start": {
+      "message": "La fin doit être après le début."
+    }
+  }
+}

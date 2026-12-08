@@ -1,0 +1,17 @@
+{
+  "domain": "romande_energie_costs",
+  "name": "Romande Energie Costs",
+  "codeowners": [
+    "@Patslayer1072"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/Patslayer1072/ha-romande-energie",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Patslayer1072/ha-romande-energie/issues",
+  "requirements": [],
+  "version": "1.7.0"
+}
