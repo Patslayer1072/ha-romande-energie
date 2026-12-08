@@ -1,6 +1,10 @@
 {
   "domain": "romande_energie_costs",
   "name": "Romande Energie Costs",
+  "categories": [
+    "energy.energy_prices",
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@Patslayer1072"
   ],
