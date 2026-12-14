@@ -31,14 +31,25 @@ sans lien avec Romande Energie.
 
 ## Installation
 
-1. **Paramètres → Marketplace → Ajouter depuis un lien** (ou HACS → ⋮ → Dépôts
-   personnalisés), coller `https://github.com/Patslayer1072/ha-romande-energie`,
-   type *Intégration*. Ou copier `custom_components/romande_energie_costs` dans
-   `/config/custom_components/`.
-2. Redémarrer Home Assistant.
-3. **Paramètres → Appareils et services → Ajouter une intégration → Romande Energie Costs** :
+### Marketplace (Home Assistant 2026.11+) ou HACS
+
+[![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Patslayer1072&repository=ha-romande-energie&category=integration)
+
+1. **Paramètres → Marketplace**, rechercher **Romande Energie Costs** (avec HACS : ouvrir HACS et le
+   rechercher), ou utiliser le bouton ci-dessus.
+2. L'installer, puis redémarrer Home Assistant.
+
+S'il n'apparaît pas dans la recherche, ajouter le dépôt soi-même : **Paramètres →
+Marketplace → Ajouter depuis un lien** (ou HACS → ⋮ → Dépôts personnalisés), coller
+`https://github.com/Patslayer1072/ha-romande-energie`, type *Intégration*.
+
+À la main : copier `custom_components/romande_energie_costs` dans `/config/custom_components/`, puis redémarrer.
+
+### Configuration
+
+1. **Paramètres → Appareils et services → Ajouter une intégration → Romande Energie Costs** :
    type de tarif, compteur d'achat (et registre HC), compteur d'injection.
-4. **Configurer** : recopier les prix de la facture ou de la fiche tarifaire de ta commune.
+2. **Configurer** : recopier les prix de la facture ou de la fiche tarifaire de ta commune.
    **Tous les prix sont à 0 au départ**, volontairement : rien n'est deviné.
 
 Les prix changent chaque année : mets les options à jour en janvier. Les coûts déjà
